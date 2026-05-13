@@ -157,6 +157,28 @@
     }
   }
 
+  function portalHeroChartsReset() {
+    try {
+      if (swiperInstance && typeof swiperInstance.destroy === "function") {
+        swiperInstance.destroy(true, true);
+      }
+    } catch (_e) {}
+    swiperInstance = undefined;
+    try {
+      if (barChart && typeof barChart.destroy === "function") barChart.destroy();
+    } catch (_e2) {}
+    try {
+      if (lineChart && typeof lineChart.destroy === "function") lineChart.destroy();
+    } catch (_e3) {}
+    try {
+      if (categoryChart && typeof categoryChart.destroy === "function") categoryChart.destroy();
+    } catch (_e4) {}
+    barChart = undefined;
+    lineChart = undefined;
+    categoryChart = undefined;
+    chartsReady = false;
+  }
+
   function renderChartsOnce() {
     if (chartsReady || typeof ApexCharts === "undefined") return;
     var barEl = document.querySelector("#portalHeroChartBar");
@@ -312,6 +334,18 @@
     var el = document.querySelector(".portal-hero-metrics-swiper");
     if (!el || typeof Swiper === "undefined") return;
 
+    if (swiperInstance && typeof swiperInstance.destroy === "function") {
+      try {
+        swiperInstance.destroy(true, true);
+      } catch (_e0) {}
+      swiperInstance = undefined;
+    }
+    if (el.swiper && typeof el.swiper.destroy === "function") {
+      try {
+        el.swiper.destroy(true, true);
+      } catch (_e1) {}
+    }
+
     swiperInstance = new Swiper(el, {
       loop: false,
       speed: 450,
@@ -349,12 +383,19 @@
   }
 
   function boot() {
+    var barPeek = document.querySelector("#portalHeroChartBar");
+    if (!barPeek) {
+      portalHeroChartsReset();
+      return;
+    }
     renderChartsOnce();
     initSwiper();
     setTimeout(resizeCharts, 200);
   }
 
-  window.addEventListener("load", boot);
+  portalOnReady(boot);
+
+  window.addEventListener("portal-route-changed", boot);
 
   var resizeTick = null;
   window.addEventListener("resize", function () {

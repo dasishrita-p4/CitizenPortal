@@ -1,0 +1,167 @@
+/**
+ * 3D-style depth & blue/cyan enhancements — complements Bootstrap + main.css (#0760c9 family).
+ * Respects reduced-motion preferences.
+ */
+
+:root {
+  --portal-3d-lift: 0 20px 50px -12px rgb(7 96 201 / 0.28), 0 8px 16px -4px rgb(0 39 92 / 0.12),
+    inset 0 1px 0 rgb(255 255 255 / 0.5);
+  --portal-3d-lift-hover: 0 28px 60px -10px rgb(7 96 201 / 0.38), 0 12px 24px -6px rgb(6 182 212 / 0.15),
+    inset 0 1px 0 rgb(255 255 255 / 0.65);
+  --portal-edge-cyan: rgb(103 232 249 / 0.35);
+}
+
+/* --- Portal routes: atmospheric page canvas --- */
+html.portal-index body.index-page {
+  background-color: #e8f4ff;
+  background-image: radial-gradient(ellipse 120% 70% at 50% -25%, rgb(186 230 253 / 0.75), transparent 52%),
+    radial-gradient(ellipse 90% 50% at 100% 10%, rgb(103 232 249 / 0.22), transparent 48%),
+    radial-gradient(ellipse 70% 45% at 0% 55%, rgb(7 96 201 / 0.1), transparent 50%),
+    linear-gradient(165deg, #e8f4ff 0%, #f0f9ff 45%, #dbeafe 100%);
+  background-attachment: fixed;
+}
+
+/* Soft floating light orbs (fixed, non-interactive) */
+html.portal-index #root .portal-depth-scene::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle 520px at 88% 18%, rgb(103 232 249 / 0.14), transparent 62%),
+    radial-gradient(circle 420px at 8% 72%, rgb(7 96 201 / 0.1), transparent 58%);
+}
+
+/* Page depth root: flat stacking (avoids 3D perspective blur on children) */
+html.portal-index #root .portal-depth-scene {
+  transform-style: flat;
+}
+
+/* --- Header: layered glass + cyan rim --- */
+html.portal-index .portal-site-header {
+  box-shadow: 0 8px 32px -8px rgb(0 39 92 / 0.35), 0 4px 12px rgb(0 26 58 / 0.12),
+    inset 0 -1px 0 var(--portal-edge-cyan);
+  border-bottom: 1px solid rgb(255 255 255 / 0.12);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+}
+
+html.portal-index .gov-utility-bar {
+  box-shadow: inset 0 -1px 0 rgb(255 255 255 / 0.08), 0 2px 12px rgb(0 0 0 / 0.12);
+}
+
+html.portal-index .gov-brand-strip .gov-brand-inner {
+  filter: drop-shadow(0 2px 6px rgb(0 39 92 / 0.08));
+}
+
+html.portal-index .gov-nav-strip {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.14), 0 6px 18px rgb(0 53 102 / 0.18);
+}
+
+/* --- Hero & cards (shadow only; no hover transforms — text stays sharp) --- */
+html.portal-index .portal-hero-left .portal-hero-svg-card,
+html.portal-index .portal-events-card,
+html.portal-index .portal-hero-spotlight,
+html.portal-index .portal-hero-quote-panel {
+  border-radius: 1rem !important;
+  box-shadow: var(--portal-3d-lift) !important;
+  transition: box-shadow 0.35s ease;
+  outline: 1px solid rgb(255 255 255 / 0.35);
+  outline-offset: -1px;
+}
+
+/* Metrics swiper frame */
+html.portal-index .portal-hero-metrics-swiper {
+  border-radius: 1rem !important;
+  box-shadow: var(--portal-3d-lift) !important;
+  overflow: hidden;
+}
+
+/* Stats / boxed sections elsewhere on home */
+html.portal-index .services .service-item,
+html.portal-index .icon-box {
+  transition: box-shadow 0.35s ease !important;
+  border-radius: 0.9rem !important;
+}
+
+/* Primary buttons — icy highlight */
+html.portal-index .btn-get-started,
+html.portal-index .btn-primary:not(.portal-lang-btn):not(.btn-font-size),
+html.portal-index button.btn-accent-like {
+  box-shadow: 0 4px 14px -2px rgb(7 96 201 / 0.45), inset 0 1px 0 rgb(255 255 255 / 0.25);
+  transition: box-shadow 0.2s ease;
+}
+
+/* Footer depth */
+html.portal-index .footer {
+  box-shadow: 0 -12px 40px -16px rgb(7 96 201 / 0.2), inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+
+/* ticker / alert ribbon */
+html.portal-index .portal-ticker-bar {
+  box-shadow: 0 4px 16px rgb(7 96 201 / 0.15), inset 0 1px 0 rgb(255 255 255 / 0.55);
+}
+
+/* --- Login --- */
+body.login-page-body .login-card-shell {
+  filter: drop-shadow(0 25px 50px rgb(7 96 201 / 0.35));
+}
+
+
+body.login-page-body .btn-login-submit,
+body.login-page-body .btn.btn-login-submit {
+  box-shadow: 0 6px 20px -4px rgb(7 96 201 / 0.5), inset 0 1px 0 rgb(255 255 255 / 0.2);
+}
+
+/* --- Dewi inner pages --- */
+.service-details-page,
+.portfolio-details-page,
+.starter-page-page {
+  background: linear-gradient(165deg, #eff6ff 0%, #f8fafc 40%, #e0f2fe 100%) !important;
+  background-attachment: fixed !important;
+}
+
+.header.fixed-top.d-flex.align-items-center {
+  box-shadow: var(--portal-3d-lift);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.service-details-page .services-list a.active,
+.portfolio-details-page .portfolio-info h3 {
+  text-shadow: 0 1px 0 rgb(255 255 255 / 0.5);
+}
+
+/* Motion safety */
+/* SATHI launcher — slight “lift” */
+html.portal-index .portal-chatbot-launcher {
+  box-shadow: var(--portal-3d-lift) !important;
+  border-radius: 9999px;
+  transition: box-shadow 0.3s ease;
+}
+
+/* Dewi depth root */
+.dewi-depth-root::before {
+  content: "";
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background: radial-gradient(circle 460px at 12% 22%, rgb(7 96 201 / 0.09), transparent 60%),
+    radial-gradient(circle 380px at 92% 60%, rgb(34 211 238 / 0.1), transparent 55%);
+}
+
+.dewi-depth-root > * {
+  position: relative;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.portal-index .portal-hero-left .portal-hero-svg-card,
+  html.portal-index .portal-events-card,
+  html.portal-index .services .service-item,
+  html.portal-index .icon-box,
+  html.portal-index .portal-chatbot-launcher {
+    transition: none !important;
+  }
+}

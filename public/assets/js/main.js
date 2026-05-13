@@ -21,7 +21,7 @@
   }
 
   document.addEventListener('scroll', toggleScrolled);
-  window.addEventListener('load', toggleScrolled);
+  portalOnReady(toggleScrolled);
 
   /**
    * Mobile nav toggle
@@ -81,7 +81,7 @@
    */
   const preloader = document.querySelector('#preloader');
   if (preloader) {
-    window.addEventListener('load', () => {
+    portalOnReady(() => {
       preloader.remove();
     });
   }
@@ -92,7 +92,7 @@
       const resolved = new URL(href, window.location.href);
       if (resolved.origin !== window.location.origin) return false;
       var path = resolved.pathname.toLowerCase();
-      return path.endsWith('/login.html');
+      return path.endsWith('/login.html') || path.endsWith('/login');
     } catch (_) {
       return false;
     }
@@ -131,7 +131,7 @@
     });
   }
 
-  window.addEventListener('load', toggleScrollTop);
+  portalOnReady(toggleScrollTop);
   document.addEventListener('scroll', toggleScrollTop);
 
   /**
@@ -146,7 +146,7 @@
       mirror: false
     });
   }
-  window.addEventListener('load', aosInit);
+  portalOnReady(aosInit);
 
   /**
    * Initiate glightbox
@@ -169,9 +169,10 @@
    */
   function initSwiper() {
     document.querySelectorAll(".init-swiper").forEach(function (swiperElement) {
-      let config = JSON.parse(
-        swiperElement.querySelector(".swiper-config").innerHTML.trim()
-      );
+      if (swiperElement.classList.contains("swiper-initialized")) return;
+      let configEl = swiperElement.querySelector(".swiper-config");
+      if (!configEl) return;
+      let config = JSON.parse(configEl.innerHTML.trim());
 
       if (swiperElement.classList.contains("swiper-tab")) {
         initSwiperWithCustomPagination(swiperElement, config);
@@ -181,45 +182,50 @@
     });
   }
 
-  window.addEventListener("load", initSwiper);
+  portalOnReady(initSwiper);
 
   /**
    * Init isotope layout and filters
    */
-  document.querySelectorAll('.isotope-layout').forEach(function (isotopeItem) {
-    let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
-    let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
-    let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
+  function initIsotopeLayouts() {
+    document.querySelectorAll('.isotope-layout:not([data-portal-isotope-bound])').forEach(function (isotopeItem) {
+      isotopeItem.setAttribute('data-portal-isotope-bound', '1');
+      let layout = isotopeItem.getAttribute('data-layout') ?? 'masonry';
+      let filter = isotopeItem.getAttribute('data-default-filter') ?? '*';
+      let sort = isotopeItem.getAttribute('data-sort') ?? 'original-order';
 
-    let initIsotope;
-    imagesLoaded(isotopeItem.querySelector('.isotope-container'), function () {
-      initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
-        itemSelector: '.isotope-item',
-        layoutMode: layout,
-        filter: filter,
-        sortBy: sort
-      });
-    });
-
-    isotopeItem.querySelectorAll('.isotope-filters li').forEach(function (filters) {
-      filters.addEventListener('click', function () {
-        isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
-        this.classList.add('filter-active');
-        initIsotope.arrange({
-          filter: this.getAttribute('data-filter')
+      let initIsotope;
+      imagesLoaded(isotopeItem.querySelector('.isotope-container'), function () {
+        initIsotope = new Isotope(isotopeItem.querySelector('.isotope-container'), {
+          itemSelector: '.isotope-item',
+          layoutMode: layout,
+          filter: filter,
+          sortBy: sort
         });
-        if (typeof aosInit === 'function') {
-          aosInit();
-        }
-      }, false);
-    });
+      });
 
-  });
+      isotopeItem.querySelectorAll('.isotope-filters li').forEach(function (filters) {
+        filters.addEventListener('click', function () {
+          isotopeItem.querySelector('.isotope-filters .filter-active').classList.remove('filter-active');
+          this.classList.add('filter-active');
+          initIsotope.arrange({
+            filter: this.getAttribute('data-filter')
+          });
+          if (typeof aosInit === 'function') {
+            aosInit();
+          }
+        }, false);
+      });
+
+    });
+  }
+
+  portalOnReady(initIsotopeLayouts);
 
   /**
    * Correct scrolling position upon page load for URLs containing hash links.
    */
-  window.addEventListener('load', function (e) {
+  portalOnReady(function () {
     if (window.location.hash) {
       if (document.querySelector(window.location.hash)) {
         setTimeout(() => {
@@ -253,14 +259,16 @@
       }
     })
   }
-  window.addEventListener('load', navmenuScrollspy);
+  portalOnReady(navmenuScrollspy);
   document.addEventListener('scroll', navmenuScrollspy);
 
   /**
    * Client Swiper
    */
-  var clientSwiperEl = document.querySelector('.client-swiper');
-  if (clientSwiperEl && typeof Swiper !== 'undefined') {
+  function initClientSwiper() {
+    var clientSwiperEl = document.querySelector('.client-swiper');
+    if (!clientSwiperEl || typeof Swiper === 'undefined') return;
+    if (clientSwiperEl.classList.contains('swiper-initialized')) return;
     var clientSwiper = new Swiper('.client-swiper', {
       slidesPerView: 5,
       spaceBetween: 10,
@@ -286,6 +294,8 @@
       clientSwiper.autoplay.start();
     });
   }
+
+  portalOnReady(initClientSwiper);
 
   /**
    * Citizen portal toolbar: optional font scaling, contrast toggle, persisted in localStorage
@@ -415,6 +425,21 @@
       if (localStorage.getItem(STORAGE_HC) === '1') applyPortalContrast(true);
     } catch (_e) { /* ignore */ }
   })();
+
+  function portalRouteReinit() {
+    initSwiper();
+    initIsotopeLayouts();
+    initClientSwiper();
+    if (typeof AOS !== 'undefined') {
+      try {
+        AOS.refresh();
+      } catch (_e1) {
+        aosInit();
+      }
+    }
+  }
+
+  window.addEventListener('portal-route-changed', portalRouteReinit);
 
 })();
 

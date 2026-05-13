@@ -1,0 +1,31 @@
+---
+description: HTML/CSS/JS conventions for this Bootstrap-based Citizen Portal
+globs: "**/*.{html,css,js}"
+alwaysApply: false
+---
+
+# Frontend conventions
+
+## HTML
+
+- Keep vendor paths consistent: `assets/vendor/...`, site assets `assets/css/`, `assets/js/`, `assets/img/`.
+- New pages: copy structure from `index.html` or `login.html` (header tiers, `gov-*` classes) for visual parity.
+- Internal links: use same relative style as existing pages (e.g. `login.html`, `index.html#section`).
+
+## CSS
+
+- Prefer extending **`assets/css/main.css`** (and page-specific files like `login.css` only when needed).
+- Use Bootstrap utilities first; add custom rules only when utilities are insufficient.
+- Preserve **Odia** typography support (e.g. `Noto Sans Oriya` already loaded on main pages).
+
+## JavaScript
+
+- **Vanilla JS only** — do not add a SPA framework without an explicit project decision.
+- Follow **IIFE + `'use strict'`** style used in `main.js`, `portal-chatbot.js`, `portal-hero-charts.js`.
+- Guard optional globals: `if (typeof Swiper !== 'undefined')`, `typeof ApexCharts === 'undefined'`, etc., as in existing code.
+- For Swiper/Apex: follow patterns in `portal-hero-charts.js` (init on load/DOM ready, destroy or no-op when elements missing).
+
+## Tables, reports, exports
+
+- When adding **tables or reports**, mirror existing table markup and classes in current HTML/CSS rather than introducing a new table system.
+- **PDF export**: only add if requested; reuse any existing print/PDF hooks if present on the target page.

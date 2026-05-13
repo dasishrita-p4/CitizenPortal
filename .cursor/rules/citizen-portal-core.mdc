@@ -1,0 +1,35 @@
+---
+description: Citizen Portal — product context, tech stack, and repo layout for Odisha Police static site
+alwaysApply: true
+---
+
+# Citizen Portal (Odisha Police)
+
+## What this repo is
+
+- **React + Vite + TypeScript SPA** that **reuses** the original HTML/CSS/markup (no visual redesign).
+- **Static assets** live in `public/` (e.g. `public/assets/`, `public/forms/`). **`src/content/*.html`** holds legacy page fragments rendered with `dangerouslySetInnerHTML`.
+- **BootstrapMade Dewi** (Bootstrap **5.3.x**) + portal customizations; bilingual EN/Odia unchanged.
+- **`legacy-html/`** stores copies of pre-migration HTML for reference.
+
+## Primary stack
+
+| Area | Details |
+|------|---------|
+| Layout / UI | Bootstrap 5 (`assets/vendor/bootstrap/`), Bootstrap Icons (`bi`), custom styles in `assets/css/main.css` |
+| Effects | AOS, GLightbox, Swiper (see `assets/js/main.js`, `portal-hero-charts.js`) |
+| Charts | ApexCharts (`assets/js/portal-hero-charts.js`) |
+| Assistive widget | **SATHI** help chat (`assets/js/portal-chatbot.js`, `portal-chatbot.css`) — bilingual EN/Odia copy in data structures |
+| Server forms | Legacy PHP stubs in `forms/` (`contact.php`, `newsletter.php`) |
+
+## UX requirements already in the codebase
+
+- Bilingual toggle: `.lang-en` / `.lang-or`, Odia `lang="or"` attributes in header/nav.
+- Accessibility bar: font size steps, contrast toggle, reset prefs (wired in portal JS/CSS).
+- Do **not** replace the gov-style header/nav or redesign unless explicitly requested.
+
+## When adding features
+
+- Prefer **React components + hooks** under `src/`; keep **`public/assets/css`** and Bootstrap tokens for styling unless the user asks for a redesign.
+- Legacy widgets (SATHI, hero Swiper/Apex, `main.js`) load via **`LegacyScriptLoader`**. SPA navigation dispatches **`portal-route-changed`** for re-init (`main.js` / `portal-hero-charts.js`). Do not remove **`portal-spa-compat.js`** (`portalOnReady`) without replacing its behavior.
+- New **network** code: small module under **`src/`** (e.g. `src/api/`) rather than scattering `fetch` in page snippets.

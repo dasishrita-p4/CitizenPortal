@@ -1,27 +1,20 @@
-# Project Rules
+# Project rules
 
-## Tech Stack
-- HTML5 (multi-page static frontend)
-- CSS3 (custom styles in `assets/css/main.css`)
-- JavaScript (vanilla JS, no framework)
-- Bootstrap 5 (layout, grid, utility classes, components)
-- Bootstrap Icons (`bi` icon set)
-- Swiper.js (hero slider/carousel interactions)
-- ApexCharts (hero analytics/metrics charts)
+Agent-oriented rules live under **`.cursor/rules/*.mdc`** (Cursor picks these up automatically). This file is a short human summary.
 
-## Coding Standards
-- Use services for API calls
-- Use shared components where possible
-- Follow existing table design patterns
-- Maintain consistency with previous report components
+## Tech stack
 
-## Important Features
-- Crime Dashboard
-- FIR Reports
-- District-based filtering
-- PDF export functionality
+- HTML5 multi-page site, CSS3 (`assets/css/main.css` + vendors), **vanilla JavaScript** (no SPA framework).
+- Bootstrap 5, Bootstrap Icons, AOS, GLightbox, Swiper, ApexCharts; SATHI widget (`portal-chatbot.js`).
+- Forms folder: PHP samples (`forms/`).
 
-## Notes for AI
-- Do NOT redesign UI unless asked
-- Extend existing components instead of creating new ones
-- Reuse existing services like HttpCallService, DataSharingService
+## Product / UX
+
+- Citizen Portal — **Odisha Police** branding; bilingual **English / Odia** patterns in markup and widgets.
+- Gov-style header (utility bar, branding, nav). Do not redesign UI unless asked.
+
+## Implementation habits
+
+- Reuse Bootstrap patterns and existing scripts; extend `main.js` or add scripts under `assets/js/`.
+- For future API usage, prefer one shared module rather than duplicated `fetch` calls.
+- Match existing report/table styling when adding similar UI.
